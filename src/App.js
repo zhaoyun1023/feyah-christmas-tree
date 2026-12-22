@@ -1,6 +1,6 @@
 import { Canvas } from '@react-three/fiber'
-import { Loader } from '@react-three/drei'
-import { useState, Suspense, useRef, useEffect, useCallback } from 'react'
+import { useProgress } from '@react-three/drei'
+import { Component, useState, Suspense, useRef, useEffect, useCallback } from 'react'
 import PostProcessingEffects from './PostProcessingEffects'
 import SnowGlobeModel from './SnowGlobeModel'
 import PolaroidGallery3D from './PolaroidGallery3D'
@@ -8,6 +8,90 @@ import Overlay from './Overlay'
 import GiftCardModal from './GiftCardModal'
 import SceneSetup from './Scene'
 import { asset } from './photosData'
+
+class SceneErrorBoundary extends Component {
+  constructor(props) {
+    super(props)
+    this.state = { error: null }
+  }
+  static getDerivedStateFromError(error) {
+    return { error }
+  }
+  render() {
+    if (this.state.error) {
+      return null
+    }
+    return this.props.children
+  }
+}
+
+function SmartLoader({ onOpenGiftCard }) {
+  const { active, progress, errors, loaded, total } = useProgress()
+  const [dismissed, setDismissed] = useState(false)
+  const [showSkip, setShowSkip] = useState(false)
+  const [hasLoadedOnce, setHasLoadedOnce] = useState(false)
+
+  useEffect(() => {
+    if (!active && (progress >= 100 || loaded > 0)) {
+      const t = setTimeout(() => setHasLoadedOnce(true), 400)
+      return () => clearTimeout(t)
+    }
+  }, [active, progress, loaded])
+
+  useEffect(() => {
+    const skipTimer = setTimeout(() => setShowSkip(true), 2600)
+    const autoDismiss = setTimeout(() => setDismissed(true), 8500)
+    return () => {
+      clearTimeout(skipTimer)
+      clearTimeout(autoDismiss)
+    }
+  }, [])
+
+  if (dismissed || hasLoadedOnce) return null
+
+  const pct = Math.min(100, Math.max(0, Math.round(progress)))
+
+  return (
+    <div className="smart-loader">
+      <div className="smart-loader-card">
+        <div className="smart-loader-kicker">❄ SPECIAL CHRISTMAS EDITION ❄</div>
+        <div className="smart-loader-title">Feyah Merry Christmas</div>
+        <div className="smart-loader-track">
+          <div className="smart-loader-bar" style={{ width: `${Math.max(pct, 6)}%` }} />
+        </div>
+        <div className="smart-loader-meta">
+          {total > 0 ? `正在点亮圣诞雪景球 · ${pct}% (${loaded}/${total})` : `正在连接圣诞雪景球 · ${pct}%`}
+        </div>
+        {errors && errors.length > 0 && (
+          <div className="smart-loader-warn">
+            部分资源较慢，可直接点击下方进入体验
+          </div>
+        )}
+        {showSkip && (
+          <div className="smart-loader-actions">
+            <button
+              type="button"
+              className="smart-loader-btn"
+              onClick={() => setDismissed(true)}
+            >
+              直接进入 3D 场景 ✨
+            </button>
+            <button
+              type="button"
+              className="smart-loader-btn secondary"
+              onClick={() => {
+                setDismissed(true)
+                onOpenGiftCard()
+              }}
+            >
+              🎁 先看惊喜贺卡
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
 
 export default function App() {
   const audioRef = useRef(null)
@@ -156,8 +240,8 @@ export default function App() {
     depth: true,
     stencil: false,
     alpha: false,
-    preserveDrawingBuffer: true,
-    powerPreference: 'high-performance'
+    preserveDrawingBuffer: !isMobile,
+    powerPreference: isMobile ? 'default' : 'high-performance'
   }
 
   return (
@@ -169,32 +253,40 @@ export default function App() {
         preload="none"
       />
 
-      <Canvas
-        gl={canvasConfig}
-        camera={{ position: [0, 0.35, isMobile ? 5.6 : 4.8], fov: 45, far: 20000 }}
-        dpr={isMobile ? [1, 1.5] : [1, 2]}
-        onCreated={({ gl }) => {
-          canvasElRef.current = gl.domElement
-        }}
-      >
-        <Suspense fallback={null}>
-          <SceneSetup isMobile={isMobile} paused={modalState.open} />
-          <SnowGlobeModel
-            isMobile={isMobile}
-            position={[0, -1.1, 0]}
-            scale={0.09}
-            inside={inside}
-          />
+      <SceneErrorBoundary>
+        <Canvas
+          gl={canvasConfig}
+          camera={{ position: [0, 0.35, isMobile ? 5.6 : 4.8], fov: 45, far: 20000 }}
+          dpr={isMobile ? 1 : [1, 2]}
+          onCreated={({ gl }) => {
+            canvasElRef.current = gl.domElement
+          }}
+        >
           <Suspense fallback={null}>
-            <PolaroidGallery3D
-              inside={inside}
-              isMobile={isMobile}
-              onSelectPhoto={openPhotoFrom3D}
-            />
+            <SceneSetup isMobile={isMobile} paused={modalState.open} />
+            <SceneErrorBoundary>
+              <Suspense fallback={null}>
+                <SnowGlobeModel
+                  isMobile={isMobile}
+                  position={[0, -1.1, 0]}
+                  scale={0.09}
+                  inside={inside}
+                />
+              </Suspense>
+            </SceneErrorBoundary>
+            <SceneErrorBoundary>
+              <Suspense fallback={null}>
+                <PolaroidGallery3D
+                  inside={inside}
+                  isMobile={isMobile}
+                  onSelectPhoto={openPhotoFrom3D}
+                />
+              </Suspense>
+            </SceneErrorBoundary>
+            <PostProcessingEffects isMobile={isMobile} />
           </Suspense>
-          <PostProcessingEffects isMobile={isMobile} />
-        </Suspense>
-      </Canvas>
+        </Canvas>
+      </SceneErrorBoundary>
 
       <Overlay
         inside={inside}
@@ -218,29 +310,7 @@ export default function App() {
         onClose={closeModal}
       />
 
-      <Loader
-        containerStyles={{
-          background: 'radial-gradient(circle at center, #0e2a42 0%, #05111d 100%)'
-        }}
-        innerStyles={{
-          backgroundColor: 'rgba(243, 210, 133, 0.2)',
-          width: '220px',
-          height: '4px',
-          borderRadius: '999px'
-        }}
-        barStyles={{
-          background: 'linear-gradient(90deg, #e0aa45, #fff2c4)',
-          height: '4px',
-          borderRadius: '999px'
-        }}
-        dataStyles={{
-          color: '#f8e3b0',
-          fontFamily: "'DancingScriptCustom', Georgia, serif",
-          fontSize: '20px',
-          marginTop: '14px'
-        }}
-        dataInterpolation={(p) => `Feyah Merry Christmas · ${p.toFixed(0)}%`}
-      />
+      <SmartLoader onOpenGiftCard={openGiftCard} />
     </>
   )
 }

@@ -233,7 +233,7 @@ function GoldenStardust({ count }) {
 }
 
 export default function PolaroidGallery3D({ inside, onSelectPhoto, isMobile }) {
-  const urls = useMemo(() => PHOTOS.map((p) => p.src), [])
+  const urls = useMemo(() => PHOTOS.map((p) => (isMobile ? p.thumb : p.src)), [isMobile])
   const textures = useTexture(urls)
 
   return (

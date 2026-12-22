@@ -117,21 +117,34 @@ export default function SnowGlobeModel(props) {
         receiveShadow
         geometry={nodes.build_scenebuild_sceneSnow_Scene_Snow_Globe___Default1_0.geometry}
       >
-        <MeshTransmissionMaterial
-          backsideThickness={8}
-          resolution={props.isMobile ? 256 : 512}
-          samples={props.isMobile ? 2 : 4}
-          thickness={0.9}
-          anisotropicBlur={0.8}
-          ior={1.8}
-          iridescence={0.5}
-          iridescenceIOR={1}
-          iridescenceThicknessRange={[0, 1400]}
-          clearcoat={1}
-          roughness={0.2}
-          envMapIntensity={0.7}
-          metalness={0.3}
-        />
+        {props.isMobile ? (
+          <meshPhysicalMaterial
+            transparent
+            opacity={0.28}
+            roughness={0.08}
+            metalness={0.12}
+            clearcoat={1}
+            clearcoatRoughness={0.1}
+            color="#d8f2ff"
+            depthWrite={false}
+          />
+        ) : (
+          <MeshTransmissionMaterial
+            backsideThickness={8}
+            resolution={512}
+            samples={4}
+            thickness={0.9}
+            anisotropicBlur={0.8}
+            ior={1.8}
+            iridescence={0.5}
+            iridescenceIOR={1}
+            iridescenceThicknessRange={[0, 1400]}
+            clearcoat={1}
+            roughness={0.2}
+            envMapIntensity={0.7}
+            metalness={0.3}
+          />
+        )}
       </mesh>
 
       <mesh
@@ -158,7 +171,7 @@ export default function SnowGlobeModel(props) {
           color={'#8e8c88'}
           envMapIntensity={2}
         />
-        <SnowFlakes count={props.isMobile ? 850 : 1800} />
+        <SnowFlakes count={props.isMobile ? 500 : 1800} />
       </mesh>
       {!props.isMobile && (
         <LumaErrorBoundary>

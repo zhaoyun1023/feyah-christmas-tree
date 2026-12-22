@@ -114,7 +114,7 @@ export default function GiftCardModal({ open, initialMode, initialIndex, onClose
                     setMode('album')
                   }}
                 >
-                  <img src={PHOTOS[photoIdx].src} alt={PHOTOS[photoIdx].title} />
+                  <img src={PHOTOS[photoIdx].thumb} alt={PHOTOS[photoIdx].title} />
                 </button>
               ))}
             </div>
@@ -198,7 +198,7 @@ export default function GiftCardModal({ open, initialMode, initialIndex, onClose
                   className={`thumb-btn ${i === index ? 'active' : ''}`}
                   onClick={() => setIndex(i)}
                 >
-                  <img src={item.src} alt={item.title} loading="lazy" />
+                  <img src={item.thumb} alt={item.title} loading="lazy" />
                 </button>
               ))}
             </div>

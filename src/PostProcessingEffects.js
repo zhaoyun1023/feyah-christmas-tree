@@ -1,13 +1,9 @@
 import { EffectComposer, Bloom, HueSaturation, Vignette, SMAA, TiltShift2 } from '@react-three/postprocessing'
 
 export default function PostProcessingEffects({ isMobile }) {
+  // Skip post-processing FBO on mobile to prevent iOS Safari WebGL context loss
   if (isMobile) {
-    return (
-      <EffectComposer disableNormalPass multisampling={0}>
-        <Bloom mipmapBlur luminanceThreshold={0.92} intensity={0.8} luminanceSmoothing={0.1} />
-        <Vignette darkness={0.55} offset={0.38} />
-      </EffectComposer>
-    )
+    return null
   }
 
   return (

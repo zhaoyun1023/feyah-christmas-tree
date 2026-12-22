@@ -646,6 +646,92 @@ body,
   display: block;
 }
 
+/* Smart Resilient Loader */
+.smart-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at center, #0e2a42 0%, #05111d 100%);
+}
+
+.smart-loader-card {
+  width: min(92%, 360px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.smart-loader-kicker {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: rgba(255, 229, 168, 0.72);
+}
+
+.smart-loader-title {
+  font-family: 'DancingScriptCustom', Georgia, serif;
+  font-size: 38px;
+  font-weight: 700;
+  background: linear-gradient(180deg, #fffdf5 0%, #fce09b 58%, #d69c3c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.smart-loader-track {
+  width: 220px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(243, 210, 133, 0.2);
+  overflow: hidden;
+}
+
+.smart-loader-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e0aa45, #fff2c4);
+  transition: width 0.25s ease;
+}
+
+.smart-loader-meta {
+  font-size: 13px;
+  color: rgba(248, 227, 176, 0.85);
+}
+
+.smart-loader-warn {
+  font-size: 12px;
+  color: #ffb8b8;
+}
+
+.smart-loader-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.smart-loader-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 234, 180, 0.65);
+  background: linear-gradient(135deg, #e5b755, #c68627);
+  color: #1c1003;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.smart-loader-btn.secondary {
+  background: rgba(157, 31, 56, 0.85);
+  color: #fff3d6;
+}
+
 /* Mobile Responsive Refinements */
 @media only screen and (max-width: 600px) {
   .dock-bar {

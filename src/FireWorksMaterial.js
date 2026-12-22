@@ -31,7 +31,7 @@ export default function FireWorksMaterial() {
         uniform float time;
         uniform vec2 iResolution;
 
-        vec3 texture(vec2 pos, vec2 rocketpos){
+        vec3 rocketPattern(vec2 pos, vec2 rocketpos){
             float d = (pos.x-rocketpos.x)+(pos.y-rocketpos.y);
             vec3 col=vec3(1.0);	
 
@@ -48,7 +48,7 @@ export default function FireWorksMaterial() {
             float absx= abs(rocketpos.x - pos.x);
             float absy = abs(rocketpos.y-pos.y);
             if(absx<0.05&&absy<0.15){
-                col=texture(pos, rocketpos);	
+                col=rocketPattern(pos, rocketpos);	
             }
             float point=(rocketpos.y-pos.y-0.25)*-0.7;
             if((rocketpos.y-pos.y)>0.1){
@@ -112,12 +112,12 @@ export default function FireWorksMaterial() {
   extend({ FireWorksMaterial })
 
   useFrame((state, delta) => {
-    ref.current.time += delta
+    if (ref.current) ref.current.time += delta
   })
 
   useEffect(() => {
-    ref.current.iResolution.set(size.width, size.height)
-  }, [viewport])
+    if (ref.current) ref.current.iResolution.set(size.width, size.height)
+  }, [viewport, size.width, size.height])
 
   return (
     <fireWorksMaterial

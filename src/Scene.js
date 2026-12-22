@@ -37,7 +37,9 @@ export default function SceneSetup({ isMobile, paused }) {
         attach="background"
         args={['#071a2b']}
       />
-      <ambientLight intensity={5.2} />
+      <ambientLight intensity={isMobile ? 2.6 : 5.2} />
+      <hemisphereLight args={['#dff3ff', '#1b2838', isMobile ? 1.8 : 0.8]} />
+      <directionalLight position={[4, 7, 5]} intensity={isMobile ? 2.2 : 1.0} color="#fff2d6" />
       <pointLight position={[0, 3, 4]} intensity={1.8} color="#ffe3ad" />
       <OrbitControls
         enablePan={false}
@@ -51,9 +53,7 @@ export default function SceneSetup({ isMobile, paused }) {
         minPolarAngle={Math.PI / 6}
         minDistance={0.2}
       />
-      {isMobile ? (
-        <Environment resolution={128}>{lightformers}</Environment>
-      ) : (
+      {!isMobile && (
         <Environment files={asset('/background_hdr.exr')} resolution={512}>
           {lightformers}
         </Environment>
