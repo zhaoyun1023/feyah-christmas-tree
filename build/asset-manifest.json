@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/feyah-christmas-tree/static/css/main.4157cd04.css",
+    "main.js": "/feyah-christmas-tree/static/js/main.c84c35e0.js",
+    "static/js/112.2f16ed2e.chunk.js": "/feyah-christmas-tree/static/js/112.2f16ed2e.chunk.js",
+    "index.html": "/feyah-christmas-tree/index.html",
+    "main.4157cd04.css.map": "/feyah-christmas-tree/static/css/main.4157cd04.css.map",
+    "main.c84c35e0.js.map": "/feyah-christmas-tree/static/js/main.c84c35e0.js.map",
+    "112.2f16ed2e.chunk.js.map": "/feyah-christmas-tree/static/js/112.2f16ed2e.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.4157cd04.css",
+    "static/js/main.c84c35e0.js"
+  ]
+}
