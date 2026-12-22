@@ -2,6 +2,35 @@ import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import { asset } from './photosData'
 
 export default function SceneSetup({ isMobile, paused }) {
+  const lightformers = (
+    <group rotation={[0, 0, 1]}>
+      <Lightformer
+        form="circle"
+        intensity={2.8}
+        position={[0, 10, -10]}
+        scale={20}
+        color="#fff0cc"
+        onUpdate={(self) => self.lookAt(0, 0, 0)}
+      />
+      <Lightformer
+        intensity={1.1}
+        color="#d4ecff"
+        onUpdate={(self) => self.lookAt(0, 0, 0)}
+        position={[-5, 1, -1]}
+        rotation-y={Math.PI / 2}
+        scale={[50, 10, 1]}
+      />
+      <Lightformer
+        intensity={0.45}
+        color="#ffd79a"
+        onUpdate={(self) => self.lookAt(0, 0, 0)}
+        position={[10, 1, 0]}
+        rotation-y={-Math.PI / 2}
+        scale={[50, 10, 1]}
+      />
+    </group>
+  )
+
   return (
     <>
       <color
@@ -22,34 +51,13 @@ export default function SceneSetup({ isMobile, paused }) {
         minPolarAngle={Math.PI / 6}
         minDistance={0.2}
       />
-      <Environment
-        files={asset('/background_hdr.exr')}
-        resolution={isMobile ? 256 : 512}
-      >
-        <group rotation={[0, 0, 1]}>
-          <Lightformer
-            form="circle"
-            intensity={2.5}
-            position={[0, 10, -10]}
-            scale={20}
-            onUpdate={(self) => self.lookAt(0, 0, 0)}
-          />
-          <Lightformer
-            intensity={0.9}
-            onUpdate={(self) => self.lookAt(0, 0, 0)}
-            position={[-5, 1, -1]}
-            rotation-y={Math.PI / 2}
-            scale={[50, 10, 1]}
-          />
-          <Lightformer
-            intensity={0.15}
-            onUpdate={(self) => self.lookAt(0, 0, 0)}
-            position={[10, 1, 0]}
-            rotation-y={-Math.PI / 2}
-            scale={[50, 10, 1]}
-          />
-        </group>
-      </Environment>
+      {isMobile ? (
+        <Environment resolution={128}>{lightformers}</Environment>
+      ) : (
+        <Environment files={asset('/background_hdr.exr')} resolution={512}>
+          {lightformers}
+        </Environment>
+      )}
     </>
   )
 }

@@ -185,11 +185,13 @@ export default function App() {
             scale={0.09}
             inside={inside}
           />
-          <PolaroidGallery3D
-            inside={inside}
-            isMobile={isMobile}
-            onSelectPhoto={openPhotoFrom3D}
-          />
+          <Suspense fallback={null}>
+            <PolaroidGallery3D
+              inside={inside}
+              isMobile={isMobile}
+              onSelectPhoto={openPhotoFrom3D}
+            />
+          </Suspense>
           <PostProcessingEffects isMobile={isMobile} />
         </Suspense>
       </Canvas>

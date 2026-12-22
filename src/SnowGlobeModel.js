@@ -18,9 +18,12 @@ import LumaWorld from './LumaWorld'
 import { asset, GREETING } from './photosData'
 
 const GLOBE_URL = asset('/snowglobe-transformed.glb')
+const DRACO_URL = `${asset('/draco')}/`
 const EPIC_URL = asset('/epic.jpg')
 const INTER_FONT_URL = asset('/Inter_Bold.json')
 const SCRIPT_FONT_URL = asset('/DancingScript-VariableFont_wght.ttf')
+
+useGLTF.setDecoderPath(DRACO_URL)
 
 class LumaErrorBoundary extends Component {
   constructor(props) {
@@ -37,7 +40,7 @@ class LumaErrorBoundary extends Component {
 }
 
 export default function SnowGlobeModel(props) {
-  const { nodes } = useGLTF(GLOBE_URL)
+  const { nodes } = useGLTF(GLOBE_URL, DRACO_URL)
   const snowGlobeRef = useRef()
   const snowGlobeRef2 = useRef()
   const internalWorldRef = useRef()
@@ -116,6 +119,7 @@ export default function SnowGlobeModel(props) {
       >
         <MeshTransmissionMaterial
           backsideThickness={8}
+          resolution={props.isMobile ? 256 : 512}
           samples={props.isMobile ? 2 : 4}
           thickness={0.9}
           anisotropicBlur={0.8}
@@ -167,7 +171,7 @@ export default function SnowGlobeModel(props) {
     </group>
   )
 }
-useGLTF.preload(GLOBE_URL)
+useGLTF.preload(GLOBE_URL, DRACO_URL)
 
 function Texts() {
   return (
@@ -200,25 +204,27 @@ function Texts() {
           Feyah{'\n'}Merry Christmas
         </Text>
         <Text
-          maxWidth={3.1}
+          font={SCRIPT_FONT_URL}
+          maxWidth={3.3}
           textAlign="center"
           position={[0, 11.15, 0]}
-          fillOpacity={0.82}
-          fontSize={0.12}
-          lineHeight={1.45}
+          fillOpacity={0.88}
+          fontSize={0.18}
+          lineHeight={1.25}
           color="#f5e6c4"
         >
           {GREETING.subtitle}
         </Text>
         <Text
-          maxWidth={2.6}
+          font={SCRIPT_FONT_URL}
+          maxWidth={2.8}
           textAlign="center"
-          position={[0, 10.65, 0]}
-          fillOpacity={0.75}
-          fontSize={0.09}
+          position={[0, 10.55, 0]}
+          fillOpacity={0.82}
+          fontSize={0.14}
           color="#ffdca0"
         >
-          {GREETING.footerTag}
+          Special Christmas Edition - For Feyah
         </Text>
       </Billboard>
     </>
