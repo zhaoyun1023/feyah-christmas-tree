@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/feyah-christmas-tree/static/css/main.4157cd04.css",
-    "main.js": "/feyah-christmas-tree/static/js/main.9ad65124.js",
+    "main.css": "/feyah-christmas-tree/static/css/main.84c4c790.css",
+    "main.js": "/feyah-christmas-tree/static/js/main.933f03cf.js",
     "static/js/112.2f16ed2e.chunk.js": "/feyah-christmas-tree/static/js/112.2f16ed2e.chunk.js",
     "index.html": "/feyah-christmas-tree/index.html",
-    "main.4157cd04.css.map": "/feyah-christmas-tree/static/css/main.4157cd04.css.map",
-    "main.9ad65124.js.map": "/feyah-christmas-tree/static/js/main.9ad65124.js.map",
+    "main.84c4c790.css.map": "/feyah-christmas-tree/static/css/main.84c4c790.css.map",
+    "main.933f03cf.js.map": "/feyah-christmas-tree/static/js/main.933f03cf.js.map",
     "112.2f16ed2e.chunk.js.map": "/feyah-christmas-tree/static/js/112.2f16ed2e.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.4157cd04.css",
-    "static/js/main.9ad65124.js"
+    "static/css/main.84c4c790.css",
+    "static/js/main.933f03cf.js"
   ]
 }
