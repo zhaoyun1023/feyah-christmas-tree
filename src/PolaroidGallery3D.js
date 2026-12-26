@@ -68,9 +68,9 @@ function PolaroidCard({ photo, index, total, texture, inside, onSelectPhoto, isM
     const outsideRadius = (isMobile ? 1.82 : 1.98) + (index % 2) * 0.3
     const outsideY = 0.24 + Math.sin(angle * 2.5) * 0.48 + tier * 0.15
 
-    // Inside the snow globe: intimate 360° gallery ring behind the center greeting
-    const insideRadius = 1.45
-    const insideY = 0.25 + Math.sin(angle * 3) * 0.28
+    // Inside the snow globe: grand 360° panoramic floating photo gallery amidst aurora & fireworks
+    const insideRadius = isMobile ? 3.55 : 3.9
+    const insideY = 0.62 + Math.sin(angle * 3) * 0.52
 
     const tiltZ = ((index % 5) - 2) * 0.045
     const bobPhase = index * 0.85
@@ -94,7 +94,7 @@ function PolaroidCard({ photo, index, total, texture, inside, onSelectPhoto, isM
     targetPos.set(Math.cos(orbitAngle) * r, y, Math.sin(orbitAngle) * r)
     easing.damp3(groupRef.current.position, targetPos, 0.35, delta)
 
-    const baseScale = inside ? 0.34 : isMobile ? 0.82 : 0.92
+    const baseScale = inside ? (isMobile ? 0.95 : 1.08) : isMobile ? 0.8 : 0.92
     const s = hovered ? baseScale * 1.16 : baseScale
     targetScale.set(s, s, s)
     easing.damp3(groupRef.current.scale, targetScale, 0.2, delta)
