@@ -2,7 +2,7 @@ import { Canvas } from '@react-three/fiber'
 import { useProgress } from '@react-three/drei'
 import { Component, useState, Suspense, useRef, useEffect, useCallback } from 'react'
 import PostProcessingEffects from './PostProcessingEffects'
-import SnowGlobeModel from './SnowGlobeModel'
+import ChristmasSnowGlobe from './ChristmasSnowGlobe'
 import PolaroidGallery3D from './PolaroidGallery3D'
 import Overlay from './Overlay'
 import GiftCardModal from './GiftCardModal'
@@ -266,10 +266,8 @@ export default function App() {
             <SceneSetup isMobile={isMobile} paused={modalState.open} />
             <SceneErrorBoundary>
               <Suspense fallback={null}>
-                <SnowGlobeModel
+                <ChristmasSnowGlobe
                   isMobile={isMobile}
-                  position={[0, -1.1, 0]}
-                  scale={0.09}
                   inside={inside}
                 />
               </Suspense>

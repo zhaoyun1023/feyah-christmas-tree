@@ -69,8 +69,8 @@ function PolaroidCard({ photo, index, total, texture, inside, onSelectPhoto, isM
     const outsideY = 0.24 + Math.sin(angle * 2.5) * 0.48 + tier * 0.15
 
     // Inside the snow globe: intimate 360° gallery ring behind the center greeting
-    const insideRadius = 0.92
-    const insideY = 0.08 + Math.sin(angle * 3) * 0.2
+    const insideRadius = 1.45
+    const insideY = 0.25 + Math.sin(angle * 3) * 0.28
 
     const tiltZ = ((index % 5) - 2) * 0.045
     const bobPhase = index * 0.85
